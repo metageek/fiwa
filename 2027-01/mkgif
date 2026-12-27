@@ -3,7 +3,7 @@
 mkdir -p frames
 rm -rf frames/*
 
-for i in `seq -w 0 89`
+for i in `seq -w 0 90`
 do
     sed -e's/@/'"$i"'/' <outline-colored-rotated.svg >frames/"$i".svg
     magick frames/"$i".svg frames/"$i".png
