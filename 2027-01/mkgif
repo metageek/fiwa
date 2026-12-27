@@ -1,0 +1,12 @@
+#!/bin/bash
+
+mkdir -p frames
+rm -rf frames/*
+
+for i in `seq -w 0 89`
+do
+    sed -e's/@/'"$i"'/' <outline-colored-rotated.svg >frames/"$i".svg
+    magick frames/"$i".svg frames/"$i".png
+done
+
+magick -delay 10 -size 3000x3000 xc:White frames/*.png rotation.gif
