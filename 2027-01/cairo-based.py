@@ -8,7 +8,7 @@ with cairo.SVGSurface("outline.svg", width, height) as surface:
     context = cairo.Context(surface)
     context.scale(width, height)
     context.set_line_width(0.01)
-    context.arc(0.5, 0.5, 0.5, 0, 2 * math.pi)
+    context.arc(0.5, 0.5, 0.49, 0, 2 * math.pi)
     context.stroke()
     context.rectangle(0.25, 0.25, 0.5, 0.5)
     context.move_to(0.5, 0)
