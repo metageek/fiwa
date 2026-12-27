@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 
+# Attempted to reproduce the inspiration pattern with turtle geometry;
+# didn't work out. The circles came out misaligned, possibly because
+# they were really 60-sided polygons.
+
 import math
 from turtle import *
 
