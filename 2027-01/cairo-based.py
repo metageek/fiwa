@@ -10,22 +10,22 @@ with cairo.SVGSurface("outline.svg", width, height) as surface:
     context.set_line_width(0.01)
     context.arc(0.5, 0.5, 0.49, 0, 2 * math.pi)
     context.stroke()
-    context.rectangle(0.25, 0.25, 0.5, 0.5)
-    context.move_to(0.5, 0)
-    context.line_to(0.5, 1)
-    context.move_to(0, 0.5)
-    context.line_to(1, 0.5)
+    context.rectangle(0.26, 0.26, 0.48, 0.48)
+    context.move_to(0.5, 0.01)
+    context.line_to(0.5, 0.99)
+    context.move_to(0.01, 0.5)
+    context.line_to(0.99, 0.5)
     context.stroke()
     for (x, y, dx, dy) in [
-            (0.25, 0.5, -1, 1),
-            (0.5, 0.25, -1, -1),
-            (0.75, 0.5, 1, -1),
-            (0.5, 0.75, 1, 1),
+            (0.26, 0.5, -1, 1),
+            (0.5, 0.24, -1, -1),
+            (0.74, 0.5, 1, -1),
+            (0.5, 0.76, 1, 1),
     ]:
         context.reset_clip()
-        context.arc(x, y, 0.25, 0, 2 * math.pi)
+        context.arc(x, y, 0.24, 0, 2 * math.pi)
         context.stroke()
-        context.arc(x, y, 0.25, 0, 2 * math.pi)
+        context.arc(x, y, 0.24, 0, 2 * math.pi)
         context.clip()
         context.move_to(x, y)
         context.line_to(x + dx, y + dy)
