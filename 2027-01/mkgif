@@ -6,7 +6,7 @@ rm -rf frames/*
 ./mkgif.py | while
     read i th op1 op2
 do
-    i=`printf "%02d" "$i"`
+    i=`printf "%03d" "$i"`
     echo "$i" "$th" "$op1" "$op2"
     sed -e's/@th@/'"$th"'/' -e's/@op1/'"$op1"'/' -e's/@op2/'"$op2"'/' <outline-colored-rotated.svg >frames/"$i".svg
     magick frames/"$i".svg frames/"$i".png
