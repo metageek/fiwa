@@ -13,3 +13,4 @@ do
 done
 
 magick -delay 10 -size 3000x3000 xc:White frames/*.png rotation.gif
+mencoder -ovc lavc -lavcopts vcodec=mpeg4:vbitrate=1600 -ofps 20 frames/*.png -o rotation.mp4
