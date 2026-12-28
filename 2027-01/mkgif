@@ -3,9 +3,12 @@
 mkdir -p frames
 rm -rf frames/*
 
-for i in `seq -w 0 90`
+./mkgif.py | while
+    read i th op1 op2
 do
-    sed -e's/@/'"$i"'/' <outline-colored-rotated.svg >frames/"$i".svg
+    i=`printf "%02d" "$i"`
+    echo "$i" "$th" "$op1" "$op2"
+    sed -e's/@th@/'"$th"'/' -e's/@op1/'"$op1"'/' -e's/@op2/'"$op2"'/' <outline-colored-rotated.svg >frames/"$i".svg
     magick frames/"$i".svg frames/"$i".png
 done
 
